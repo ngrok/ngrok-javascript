@@ -17,6 +17,10 @@ jobs:
     permissions:
       contents: write # push release tag, create GitHub release
       id-token: write # npm trusted publishing (OIDC)
+    # The signing credentials are secrets of this environment, which only
+    # main may deploy to, so a workflow run from another branch cannot read
+    # them.
+    environment: release
     steps:
       - uses: actions/checkout@v7.0.1
 
@@ -41,6 +45,38 @@ jobs:
       - name: List packages
         run: ls -R ./npm
         shell: bash
+
+      # Smart App Control blocks an unsigned native module that lacks cloud
+      # reputation, so the Windows modules are signed before npm publish packs
+      # them. The paths are named rather than globbed: a build that stopped
+      # producing one must fail here, not publish it unsigned.
+      - name: Install osslsigncode
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends osslsigncode
+
+      # The credentials are set on this step alone, so they are not in any
+      # other step's environment. That does not confine them: yarn install and
+      # yarn artifacts run third-party code earlier in this job, which could
+      # change the runner's environment, PATH or these scripts before they run.
+      - name: Sign the Windows modules
+        run: >-
+          scripts/sign-windows-node.sh
+          npm/win32-x64-msvc/ngrok.win32-x64-msvc.node
+          npm/win32-ia32-msvc/ngrok.win32-ia32-msvc.node
+          npm/win32-arm64-msvc/ngrok.win32-arm64-msvc.node
+        env:
+          WINDOWS_SIGN_API_KEY: ${{ secrets.WINDOWS_SIGN_API_KEY }}
+          WINDOWS_SIGN_CLIENT_CERT: ${{ secrets.WINDOWS_SIGN_CLIENT_CERT }}
+          WINDOWS_SIGN_CLIENT_CERT_PASSWORD: ${{ secrets.WINDOWS_SIGN_CLIENT_CERT_PASSWORD }}
+          WINDOWS_SIGN_KEY_ALIAS: ${{ vars.WINDOWS_SIGN_KEY_ALIAS }}
+
+      - name: Verify the Windows module signatures
+        run: >-
+          scripts/verify-windows-signing.sh
+          npm/win32-x64-msvc/ngrok.win32-x64-msvc.node
+          npm/win32-ia32-msvc/ngrok.win32-ia32-msvc.node
+          npm/win32-arm64-msvc/ngrok.win32-arm64-msvc.node
+        env:
+          WINDOWS_EXPECTED_SUBJECT: ${{ vars.WINDOWS_EXPECTED_SUBJECT }}
 
       - name: Publish
         run: |
