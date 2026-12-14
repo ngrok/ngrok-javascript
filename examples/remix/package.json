@@ -26,5 +26,8 @@
   },
   "engines": {
     "node": ">=18"
+  },
+  "resolutions": {
+    "vite": "^6.4.6"
   }
 }
