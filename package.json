@@ -37,7 +37,7 @@
     "@babel/preset-env": "^7.26.9",
     "@napi-rs/cli": "^2.18.4",
     "@types/node": "^22.13.0",
-    "ava": "^6.2.0",
+    "ava": "^8.6.0",
     "axios": "^1.8.3",
     "axios-retry": "^4.5.0",
     "babel-jest": "^29.7.0",
