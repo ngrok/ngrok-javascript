@@ -260,14 +260,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - name: Setup node x86_64
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         if: matrix.settings.target == 'x86_64-pc-windows-msvc'
         with:
           node-version: ${{ matrix.node }}
           check-latest: true
           cache: yarn
       - name: Setup node x86
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         if: matrix.settings.target == 'i686-pc-windows-msvc'
         with:
           node-version: 18
@@ -311,7 +311,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
 
       - name: Setup node
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: ${{ matrix.node }}
           cache: yarn
@@ -357,7 +357,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
 
       - name: Setup node
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: ${{ matrix.node }}
           cache: yarn
@@ -410,7 +410,7 @@ jobs:
         shell: bash
 
       - name: Setup node
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: ${{ matrix.node }}
 
@@ -459,7 +459,7 @@ jobs:
         shell: bash
 
       - name: Setup node
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: ${{ matrix.node }}
 
@@ -541,7 +541,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
 
       - name: Setup node
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: 18
           cache: yarn
