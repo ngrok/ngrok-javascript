@@ -12,3 +12,51 @@ updates:
       github-actions:
         patterns:
           - "*"
+
+  - package-ecosystem: "npm"
+    directories:
+      - "/" # yarn.lock; npm/* are generated platform packages with no deps
+      - "/examples"
+      - "/examples/express"
+      - "/examples/fastify"
+      - "/examples/hapi"
+      - "/examples/koa"
+      - "/examples/nestjs"
+      - "/examples/nextjs"
+      - "/examples/remix"
+      - "/examples/svelte"
+      - "/examples/vue"
+    schedule:
+      interval: "monthly"
+    cooldown:
+      default-days: 5
+      semver-major-days: 14
+    groups:
+      # Minor and patch updates land in one PR; majors stay separate.
+      npm:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "cargo"
+    directories:
+      - "/"
+    schedule:
+      interval: "monthly"
+    cooldown:
+      default-days: 5
+      semver-major-days: 14
+    groups:
+      cargo:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "nix"
+    directories:
+      - "/" # flake.lock
+    schedule:
+      interval: "monthly"
+    cooldown:
+      default-days: 3
+    groups:
+      nix-flake:
+        patterns: ["*"]
