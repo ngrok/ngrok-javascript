@@ -16,7 +16,7 @@ lazy_static = "1.4.0"
 mio = { version = "=0.8.6" }
 # Default enable napi4 feature, see https://nodejs.org/api/n-api.html#node-api-version-matrix
 napi = { version = "2.12.1", default-features = false, features = ["napi4", "tokio_rt"] }
-napi-derive = "2.12.1"
+napi-derive = "3.7.2"
 ngrok = {version = "0.19.1", features = ["hyper", "axum"]}
 parking_lot = "0.12.1"
 regex = "1.9.5"
