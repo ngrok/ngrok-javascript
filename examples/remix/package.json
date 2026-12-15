@@ -9,16 +9,16 @@
   },
   "dependencies": {
     "@ngrok/ngrok": "^1.*",
-    "@remix-run/node": "^2.17.2",
-    "@remix-run/react": "^2.17.2",
-    "@remix-run/serve": "^2.17.2",
+    "@remix-run/node": "^2.17.5",
+    "@remix-run/react": "^2.17.5",
+    "@remix-run/serve": "^2.17.5",
     "isbot": "^4.0.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   },
   "devDependencies": {
-    "@remix-run/dev": "^2.17.2",
-    "@remix-run/eslint-config": "^2.17.2",
+    "@remix-run/dev": "^2.17.5",
+    "@remix-run/eslint-config": "^2.17.5",
     "@types/react": "^18.0.25",
     "@types/react-dom": "^18.0.8",
     "eslint": "^8.27.0",
