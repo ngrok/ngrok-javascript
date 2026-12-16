@@ -1,7 +1,7 @@
 {
   "devDependencies": {
     "@ngrok/ngrok": "^1.*",
-    "create-remix": "1.15.0",
+    "create-remix": "2.17.5",
     "create-svelte": "3.3.0",
     "create-vue": "3.6.1",
     "ts-node": "^10.9.1",
