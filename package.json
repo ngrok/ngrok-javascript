@@ -34,7 +34,7 @@
   "license": "(MIT OR Apache-2.0)",
   "devDependencies": {
     "@babel/core": "^7.26.10",
-    "@babel/preset-env": "^7.26.9",
+    "@babel/preset-env": "^8.1.4",
     "@napi-rs/cli": "^2.18.4",
     "@types/node": "^22.13.0",
     "ava": "^6.2.0",
