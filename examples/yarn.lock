@@ -27,10 +27,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@colors/colors@npm:1.5.0":
-  version: 1.5.0
-  resolution: "@colors/colors@npm:1.5.0"
-  checksum: d64d5260bed1d5012ae3fc617d38d1afc0329fec05342f4e6b838f46998855ba56e0a73833f4a80fa8378c84810da254f76a8a19c39d038260dc06dc4e007425
+"@colors/colors@npm:1.6.0":
+  version: 1.6.0
+  resolution: "@colors/colors@npm:1.6.0"
+  checksum: aa209963e0c3218e80a4a20553ba8c0fbb6fa13140540b4e5f97923790be06801fc90172c1114fc8b7e888b3d012b67298cde6b9e81521361becfaee400c662f
+  languageName: node
+  linkType: hard
+
+"@colors/colors@npm:^1.6.0":
+  version: 1.6.1
+  resolution: "@colors/colors@npm:1.6.1"
+  checksum: fa1d9ff742c7306edefb5e91c6a9185499689a8f59589af2b5207a1ef19fa8a4a5f86c70a2dead02f827666724ed453cc4dbcaa3e7f5eadac5bae5bcf12ab70d
   languageName: node
   linkType: hard
 
@@ -43,14 +50,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@dabh/diagnostics@npm:^2.0.2":
-  version: 2.0.3
-  resolution: "@dabh/diagnostics@npm:2.0.3"
+"@dabh/diagnostics@npm:^2.0.8":
+  version: 2.0.9
+  resolution: "@dabh/diagnostics@npm:2.0.9"
   dependencies:
-    colorspace: 1.1.x
+    "@so-ric/colorspace": ^1.1.6
     enabled: 2.0.x
     kuler: ^2.0.0
-  checksum: 4879600c55c8315a0fb85fbb19057bad1adc08f0a080a8cb4e2b63f723c379bfc4283b68123a2b078d367b327dd8df12fcb27464efe791addc0a48b9df6d79a1
+  checksum: 9e75649ebdd0cea6497888558c6c2f937bf5ca9cf7be9cd675c7f73c6627de9ae93127864eb5a152321f027e4de8aee2902f6ece9ad296bdcfb32f2e1519cca5
   languageName: node
   linkType: hard
 
@@ -78,117 +85,115 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ngrok/ngrok-android-arm-eabi@npm:1.0.0":
-  version: 1.0.0
-  resolution: "@ngrok/ngrok-android-arm-eabi@npm:1.0.0"
-  conditions: os=android & cpu=arm
-  languageName: node
-  linkType: hard
-
-"@ngrok/ngrok-android-arm64@npm:1.0.0":
-  version: 1.0.0
-  resolution: "@ngrok/ngrok-android-arm64@npm:1.0.0"
+"@ngrok/ngrok-android-arm64@npm:1.8.1":
+  version: 1.8.1
+  resolution: "@ngrok/ngrok-android-arm64@npm:1.8.1"
   conditions: os=android & cpu=arm64
   languageName: node
   linkType: hard
 
-"@ngrok/ngrok-darwin-arm64@npm:1.0.0":
-  version: 1.0.0
-  resolution: "@ngrok/ngrok-darwin-arm64@npm:1.0.0"
+"@ngrok/ngrok-darwin-arm64@npm:1.8.1":
+  version: 1.8.1
+  resolution: "@ngrok/ngrok-darwin-arm64@npm:1.8.1"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"@ngrok/ngrok-darwin-universal@npm:1.0.0":
-  version: 1.0.0
-  resolution: "@ngrok/ngrok-darwin-universal@npm:1.0.0"
+"@ngrok/ngrok-darwin-universal@npm:1.8.1":
+  version: 1.8.1
+  resolution: "@ngrok/ngrok-darwin-universal@npm:1.8.1"
   conditions: os=darwin
   languageName: node
   linkType: hard
 
-"@ngrok/ngrok-darwin-x64@npm:1.0.0":
-  version: 1.0.0
-  resolution: "@ngrok/ngrok-darwin-x64@npm:1.0.0"
+"@ngrok/ngrok-darwin-x64@npm:1.8.1":
+  version: 1.8.1
+  resolution: "@ngrok/ngrok-darwin-x64@npm:1.8.1"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@ngrok/ngrok-freebsd-x64@npm:1.0.0":
-  version: 1.0.0
-  resolution: "@ngrok/ngrok-freebsd-x64@npm:1.0.0"
+"@ngrok/ngrok-freebsd-x64@npm:1.8.1":
+  version: 1.8.1
+  resolution: "@ngrok/ngrok-freebsd-x64@npm:1.8.1"
   conditions: os=freebsd & cpu=x64
   languageName: node
   linkType: hard
 
-"@ngrok/ngrok-linux-arm-gnueabihf@npm:1.0.0":
-  version: 1.0.0
-  resolution: "@ngrok/ngrok-linux-arm-gnueabihf@npm:1.0.0"
+"@ngrok/ngrok-linux-arm-gnueabihf@npm:1.8.1":
+  version: 1.8.1
+  resolution: "@ngrok/ngrok-linux-arm-gnueabihf@npm:1.8.1"
   conditions: os=linux & cpu=arm
   languageName: node
   linkType: hard
 
-"@ngrok/ngrok-linux-arm64-gnu@npm:1.0.0":
-  version: 1.0.0
-  resolution: "@ngrok/ngrok-linux-arm64-gnu@npm:1.0.0"
+"@ngrok/ngrok-linux-arm64-gnu@npm:1.8.1":
+  version: 1.8.1
+  resolution: "@ngrok/ngrok-linux-arm64-gnu@npm:1.8.1"
   conditions: os=linux & cpu=arm64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@ngrok/ngrok-linux-arm64-musl@npm:1.0.0":
-  version: 1.0.0
-  resolution: "@ngrok/ngrok-linux-arm64-musl@npm:1.0.0"
+"@ngrok/ngrok-linux-arm64-musl@npm:1.8.1":
+  version: 1.8.1
+  resolution: "@ngrok/ngrok-linux-arm64-musl@npm:1.8.1"
   conditions: os=linux & cpu=arm64 & libc=musl
   languageName: node
   linkType: hard
 
-"@ngrok/ngrok-linux-x64-gnu@npm:1.0.0":
-  version: 1.0.0
-  resolution: "@ngrok/ngrok-linux-x64-gnu@npm:1.0.0"
+"@ngrok/ngrok-linux-x64-gnu@npm:1.8.1":
+  version: 1.8.1
+  resolution: "@ngrok/ngrok-linux-x64-gnu@npm:1.8.1"
   conditions: os=linux & cpu=x64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@ngrok/ngrok-linux-x64-musl@npm:1.0.0":
-  version: 1.0.0
-  resolution: "@ngrok/ngrok-linux-x64-musl@npm:1.0.0"
+"@ngrok/ngrok-linux-x64-musl@npm:1.8.1":
+  version: 1.8.1
+  resolution: "@ngrok/ngrok-linux-x64-musl@npm:1.8.1"
   conditions: os=linux & cpu=x64 & libc=musl
   languageName: node
   linkType: hard
 
-"@ngrok/ngrok-win32-ia32-msvc@npm:1.0.0":
-  version: 1.0.0
-  resolution: "@ngrok/ngrok-win32-ia32-msvc@npm:1.0.0"
+"@ngrok/ngrok-win32-arm64-msvc@npm:1.8.1":
+  version: 1.8.1
+  resolution: "@ngrok/ngrok-win32-arm64-msvc@npm:1.8.1"
+  conditions: os=win32 & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"@ngrok/ngrok-win32-ia32-msvc@npm:1.8.1":
+  version: 1.8.1
+  resolution: "@ngrok/ngrok-win32-ia32-msvc@npm:1.8.1"
   conditions: os=win32 & cpu=ia32
   languageName: node
   linkType: hard
 
-"@ngrok/ngrok-win32-x64-msvc@npm:1.0.0":
-  version: 1.0.0
-  resolution: "@ngrok/ngrok-win32-x64-msvc@npm:1.0.0"
+"@ngrok/ngrok-win32-x64-msvc@npm:1.8.1":
+  version: 1.8.1
+  resolution: "@ngrok/ngrok-win32-x64-msvc@npm:1.8.1"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
 
 "@ngrok/ngrok@npm:^1.*":
-  version: 1.0.0
-  resolution: "@ngrok/ngrok@npm:1.0.0"
+  version: 1.8.1
+  resolution: "@ngrok/ngrok@npm:1.8.1"
   dependencies:
-    "@ngrok/ngrok-android-arm-eabi": 1.0.0
-    "@ngrok/ngrok-android-arm64": 1.0.0
-    "@ngrok/ngrok-darwin-arm64": 1.0.0
-    "@ngrok/ngrok-darwin-universal": 1.0.0
-    "@ngrok/ngrok-darwin-x64": 1.0.0
-    "@ngrok/ngrok-freebsd-x64": 1.0.0
-    "@ngrok/ngrok-linux-arm-gnueabihf": 1.0.0
-    "@ngrok/ngrok-linux-arm64-gnu": 1.0.0
-    "@ngrok/ngrok-linux-arm64-musl": 1.0.0
-    "@ngrok/ngrok-linux-x64-gnu": 1.0.0
-    "@ngrok/ngrok-linux-x64-musl": 1.0.0
-    "@ngrok/ngrok-win32-ia32-msvc": 1.0.0
-    "@ngrok/ngrok-win32-x64-msvc": 1.0.0
+    "@ngrok/ngrok-android-arm64": 1.8.1
+    "@ngrok/ngrok-darwin-arm64": 1.8.1
+    "@ngrok/ngrok-darwin-universal": 1.8.1
+    "@ngrok/ngrok-darwin-x64": 1.8.1
+    "@ngrok/ngrok-freebsd-x64": 1.8.1
+    "@ngrok/ngrok-linux-arm-gnueabihf": 1.8.1
+    "@ngrok/ngrok-linux-arm64-gnu": 1.8.1
+    "@ngrok/ngrok-linux-arm64-musl": 1.8.1
+    "@ngrok/ngrok-linux-x64-gnu": 1.8.1
+    "@ngrok/ngrok-linux-x64-musl": 1.8.1
+    "@ngrok/ngrok-win32-arm64-msvc": 1.8.1
+    "@ngrok/ngrok-win32-ia32-msvc": 1.8.1
+    "@ngrok/ngrok-win32-x64-msvc": 1.8.1
   dependenciesMeta:
-    "@ngrok/ngrok-android-arm-eabi":
-      optional: true
     "@ngrok/ngrok-android-arm64":
       optional: true
     "@ngrok/ngrok-darwin-arm64":
@@ -209,11 +214,23 @@ __metadata:
       optional: true
     "@ngrok/ngrok-linux-x64-musl":
       optional: true
+    "@ngrok/ngrok-win32-arm64-msvc":
+      optional: true
     "@ngrok/ngrok-win32-ia32-msvc":
       optional: true
     "@ngrok/ngrok-win32-x64-msvc":
       optional: true
-  checksum: ebac13401a03865de25e99deafc7d751a041b04d1ae558b865004dfd23d0d597873cac6600bcd636e6aeb90bac341a89915c4ba2d2065835455f313494d03413
+  checksum: 2de1f9a9266752a42882f7b5f317dab3f8bb53c0fc943a704887bc3a97b3844fee3c2a51eca1fe889ea48c5dbcde44d0fe3ecbc41190709534ae102de776ef72
+  languageName: node
+  linkType: hard
+
+"@so-ric/colorspace@npm:^1.1.6":
+  version: 1.1.6
+  resolution: "@so-ric/colorspace@npm:1.1.6"
+  dependencies:
+    color: ^5.0.2
+    text-hex: 1.0.x
+  checksum: 893abfe47f2c23c71716c53bec6b3f700b11563d6993afb2eca1445b694cc0daf839353c0663a6139a1223289b73c629e5e9ccfcf54294b5eec1a6bc77f997de
   languageName: node
   linkType: hard
 
@@ -282,56 +299,38 @@ __metadata:
   languageName: node
   linkType: hard
 
-"color-convert@npm:^1.9.3":
-  version: 1.9.3
-  resolution: "color-convert@npm:1.9.3"
+"color-convert@npm:^3.1.3":
+  version: 3.1.3
+  resolution: "color-convert@npm:3.1.3"
   dependencies:
-    color-name: 1.1.3
-  checksum: fd7a64a17cde98fb923b1dd05c5f2e6f7aefda1b60d67e8d449f9328b4e53b228a428fd38bfeaeb2db2ff6b6503a776a996150b80cdf224062af08a5c8a3a203
+    color-name: ^2.0.0
+  checksum: 5133952b53c76dfb0f1d9d19b21efa1394cc9a9e0ae8556c6ac366bfe8dd806ddd88448eb23a2dc6f671c85b29290ab547052c6e1c9cb165e14c38a933d327f3
   languageName: node
   linkType: hard
 
-"color-name@npm:1.1.3":
-  version: 1.1.3
-  resolution: "color-name@npm:1.1.3"
-  checksum: 09c5d3e33d2105850153b14466501f2bfb30324a2f76568a408763a3b7433b0e50e5b4ab1947868e65cb101bb7cb75029553f2c333b6d4b8138a73fcc133d69d
+"color-name@npm:^2.0.0":
+  version: 2.1.1
+  resolution: "color-name@npm:2.1.1"
+  checksum: 17bbb03a1e64299e5f61ccc514c502baf66980b88d013ca0161e8c0009edc3813ab3ffc8558ae99b8633d23c2e94b6551a248015b86cb5f3a84b645b4d0f3bb5
   languageName: node
   linkType: hard
 
-"color-name@npm:^1.0.0":
-  version: 1.1.4
-  resolution: "color-name@npm:1.1.4"
-  checksum: b0445859521eb4021cd0fb0cc1a75cecf67fceecae89b63f62b201cca8d345baf8b952c966862a9d9a2632987d4f6581f0ec8d957dfacece86f0a7919316f610
-  languageName: node
-  linkType: hard
-
-"color-string@npm:^1.6.0":
-  version: 1.9.1
-  resolution: "color-string@npm:1.9.1"
+"color-string@npm:^2.1.3":
+  version: 2.1.4
+  resolution: "color-string@npm:2.1.4"
   dependencies:
-    color-name: ^1.0.0
-    simple-swizzle: ^0.2.2
-  checksum: c13fe7cff7885f603f49105827d621ce87f4571d78ba28ef4a3f1a104304748f620615e6bf065ecd2145d0d9dad83a3553f52bb25ede7239d18e9f81622f1cc5
+    color-name: ^2.0.0
+  checksum: f9caa29d529c549febeec813fcc0ecb184ff3dee92cec78f1fd3dfe2c4168fc1b74442efc40e34d2d677470967f570234d11086c3b137d6f9958a8fe12587fde
   languageName: node
   linkType: hard
 
-"color@npm:^3.1.3":
-  version: 3.2.1
-  resolution: "color@npm:3.2.1"
+"color@npm:^5.0.2":
+  version: 5.0.3
+  resolution: "color@npm:5.0.3"
   dependencies:
-    color-convert: ^1.9.3
-    color-string: ^1.6.0
-  checksum: f81220e8b774d35865c2561be921f5652117638dcda7ca4029262046e37fc2444ac7bbfdd110cf1fd9c074a4ee5eda8f85944ffbdda26186b602dd9bb05f6400
-  languageName: node
-  linkType: hard
-
-"colorspace@npm:1.1.x":
-  version: 1.1.4
-  resolution: "colorspace@npm:1.1.4"
-  dependencies:
-    color: ^3.1.3
-    text-hex: 1.0.x
-  checksum: bb3934ef3c417e961e6d03d7ca60ea6e175947029bfadfcdb65109b01881a1c0ecf9c2b0b59abcd0ee4a0d7c1eae93beed01b0e65848936472270a0b341ebce8
+    color-convert: ^3.1.3
+    color-string: ^2.1.3
+  checksum: 2ad337a520f8d702febc45912d7a27417268ea4c56bdbf8121cdb8dad7309e418a7c78f164d7cb59b68bd9e703b5a3bc046cff80051c30e7561f7e726ca207ac
   languageName: node
   linkType: hard
 
@@ -363,12 +362,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"create-vue@npm:3.6.1":
-  version: 3.6.1
-  resolution: "create-vue@npm:3.6.1"
+"create-vue@npm:3.20261210.1":
+  version: 3.20261210.1
+  resolution: "create-vue@npm:3.20261210.1"
   bin:
-    create-vue: outfile.cjs
-  checksum: a6b4b9b49d66e9c2b4875c80738a71f5052112b745ddd5071c91ba85d5db690a9a1c8cf8e596e2ceb60be50772af05d8193e83032892fca6cf80b640f1619214
+    create-vue: bundle.js
+  checksum: 389ebf6d8f41d4ab81ebd3387c27a5e4200658313f8bfeb6659cd0f6dd473bab32905e24cb367d2ad033f389ef35f707249c194be180ed260cd4b10bc02fc643
   languageName: node
   linkType: hard
 
@@ -407,13 +406,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"is-arrayish@npm:^0.3.1":
-  version: 0.3.2
-  resolution: "is-arrayish@npm:0.3.2"
-  checksum: 977e64f54d91c8f169b59afcd80ff19227e9f5c791fa28fa2e5bce355cbaf6c2c356711b734656e80c9dd4a854dd7efcf7894402f1031dfc5de5d620775b4d5f
-  languageName: node
-  linkType: hard
-
 "is-stream@npm:^2.0.0":
   version: 2.0.1
   resolution: "is-stream@npm:2.0.1"
@@ -442,17 +434,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"logform@npm:^2.3.2, logform@npm:^2.4.0":
-  version: 2.5.1
-  resolution: "logform@npm:2.5.1"
+"logform@npm:^2.7.0":
+  version: 2.7.0
+  resolution: "logform@npm:2.7.0"
   dependencies:
-    "@colors/colors": 1.5.0
+    "@colors/colors": 1.6.0
     "@types/triple-beam": ^1.3.2
     fecha: ^4.2.0
     ms: ^2.1.1
     safe-stable-stringify: ^2.3.1
     triple-beam: ^1.3.0
-  checksum: 08fdf03be5bb69af33bac214eb4f6a0c83ad3821a30de498925fccb61e993e5a4a87470aab356ca2110c11e4643685bed5597ca5f46dd1cd11437c44a0e0e3c2
+  checksum: a202d10897254735ead75a640f889998f9b91a0c36be9cac3f5471fa740d36bc2fbbcf9d113dcdadec4ddf09e257393ff800e6aab80019bdc7456363d6ea21f6
   languageName: node
   linkType: hard
 
@@ -486,7 +478,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"readable-stream@npm:^3.4.0, readable-stream@npm:^3.6.0":
+"readable-stream@npm:^3.4.0, readable-stream@npm:^3.6.2":
   version: 3.6.2
   resolution: "readable-stream@npm:3.6.2"
   dependencies:
@@ -504,9 +496,9 @@ __metadata:
     "@ngrok/ngrok": ^1.*
     create-remix: 2.17.5
     create-svelte: 3.3.0
-    create-vue: 3.6.1
-    ts-node: ^10.9.1
-    winston: ^3.8.2
+    create-vue: 3.20261210.1
+    ts-node: ^10.9.2
+    winston: ^3.19.0
   languageName: unknown
   linkType: soft
 
@@ -521,15 +513,6 @@ __metadata:
   version: 2.4.3
   resolution: "safe-stable-stringify@npm:2.4.3"
   checksum: 3aeb64449706ee1f5ad2459fc99648b131d48e7a1fbb608d7c628020177512dc9d94108a5cb61bbc953985d313d0afea6566d243237743e02870490afef04b43
-  languageName: node
-  linkType: hard
-
-"simple-swizzle@npm:^0.2.2":
-  version: 0.2.2
-  resolution: "simple-swizzle@npm:0.2.2"
-  dependencies:
-    is-arrayish: ^0.3.1
-  checksum: a7f3f2ab5c76c4472d5c578df892e857323e452d9f392e1b5cf74b74db66e6294a1e1b8b390b519fa1b96b5b613f2a37db6cffef52c3f1f8f3c5ea64eb2d54c0
   languageName: node
   linkType: hard
 
@@ -570,9 +553,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ts-node@npm:^10.9.1":
-  version: 10.9.1
-  resolution: "ts-node@npm:10.9.1"
+"ts-node@npm:^10.9.2":
+  version: 10.9.2
+  resolution: "ts-node@npm:10.9.2"
   dependencies:
     "@cspotcode/source-map-support": ^0.8.0
     "@tsconfig/node10": ^1.0.7
@@ -604,7 +587,7 @@ __metadata:
     ts-node-script: dist/bin-script.js
     ts-node-transpile-only: dist/bin-transpile.js
     ts-script: dist/bin-script-deprecated.js
-  checksum: 090adff1302ab20bd3486e6b4799e90f97726ed39e02b39e566f8ab674fd5bd5f727f43615debbfc580d33c6d9d1c6b1b3ce7d8e3cca3e20530a145ffa232c35
+  checksum: fde256c9073969e234526e2cfead42591b9a2aec5222bac154b0de2fa9e4ceb30efcd717ee8bc785a56f3a119bdd5aa27b333d9dbec94ed254bd26f8944c67ac
   languageName: node
   linkType: hard
 
@@ -622,33 +605,33 @@ __metadata:
   languageName: node
   linkType: hard
 
-"winston-transport@npm:^4.5.0":
-  version: 4.5.0
-  resolution: "winston-transport@npm:4.5.0"
+"winston-transport@npm:^4.9.0":
+  version: 4.9.0
+  resolution: "winston-transport@npm:4.9.0"
   dependencies:
-    logform: ^2.3.2
-    readable-stream: ^3.6.0
+    logform: ^2.7.0
+    readable-stream: ^3.6.2
     triple-beam: ^1.3.0
-  checksum: a56e5678a80b88a73e77ed998fc6e19d0db19c989a356b137ec236782f2bf58ae4511b11c29163f99391fa4dc12102c7bc5738dcb6543f28877fa2819adc3ee9
+  checksum: f5fd06a27def7597229925ba2b8b9ffa61b5b8748f994c8325064744e4e36dfea19868a16c16b3806f9b98bb7da67c25f08ae6fba3bdc6db4a9555673474a972
   languageName: node
   linkType: hard
 
-"winston@npm:^3.8.2":
-  version: 3.8.2
-  resolution: "winston@npm:3.8.2"
+"winston@npm:^3.19.0":
+  version: 3.19.0
+  resolution: "winston@npm:3.19.0"
   dependencies:
-    "@colors/colors": 1.5.0
-    "@dabh/diagnostics": ^2.0.2
+    "@colors/colors": ^1.6.0
+    "@dabh/diagnostics": ^2.0.8
     async: ^3.2.3
     is-stream: ^2.0.0
-    logform: ^2.4.0
+    logform: ^2.7.0
     one-time: ^1.0.0
     readable-stream: ^3.4.0
     safe-stable-stringify: ^2.3.1
     stack-trace: 0.0.x
     triple-beam: ^1.3.0
-    winston-transport: ^4.5.0
-  checksum: f7b901798b92ab9e93c850110bf6e98500e9a0e762b62dab410cf928b2a4145533dfa6d3d2b24f7bf0dc94b53808d5bd28aaaeff9a4b43b89ea4c798cce308ea
+    winston-transport: ^4.9.0
+  checksum: 7a02885dccd8041951cbd36b2b212b40fe709dc5c2a7747e2a6bb780d5d95915868a2c628166510774d0d34c421ba54da0ea665965a05261053c3fab805c33e6
   languageName: node
   linkType: hard
 
