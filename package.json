@@ -41,7 +41,7 @@
     "axios": "^1.8.3",
     "axios-retry": "^4.5.0",
     "babel-jest": "^29.7.0",
-    "expect": "^29.7.0",
+    "expect": "^30.5.2",
     "express": "^4.21.2",
     "jest": "^30.0.0-alpha.6",
     "prettier": "^3.5.3",
