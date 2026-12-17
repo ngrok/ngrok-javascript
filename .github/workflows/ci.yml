@@ -9,8 +9,8 @@ on:
       NGROK_AUTHTOKEN:
         required: true
   push:
-    branches:
-      - '**'
+    branches-ignore:
+      - 'gh-readonly-queue/**' # merge queue runs are covered by merge_group
     tags-ignore:
       - '**'
     paths-ignore:
@@ -24,6 +24,8 @@ on:
     types: [opened, reopened] # when a pull request is opened or reopened
     branches:
       - main # the branch that the pull request is targeting
+  merge_group:
+    types: [checks_requested] # run the same checks for GitHub merge queue entries
 jobs:
   udeps:
     name: Udeps
@@ -75,7 +77,8 @@ jobs:
     # runs don't have it, so their online test jobs show as skipped. In this
     # repo a missing token is an error instead, so a lost secret can never
     # silently skip the tests (and skipped jobs would count as passing if they
-    # were ever made required status checks).
+    # were ever made required status checks). Merge queue runs always require
+    # the token, so they can never skip the online tests.
     name: Check online test credentials
     runs-on: ubuntu-latest
     permissions: {}
@@ -86,12 +89,13 @@ jobs:
         env:
           HAS_TOKEN: ${{ secrets.NGROK_AUTHTOKEN != '' }}
           IS_UPSTREAM: ${{ github.repository == 'ngrok/ngrok-javascript' }}
-          IS_DEPENDABOT: ${{ github.actor == 'dependabot[bot]' && github.ref != 'refs/heads/main' }}
+          IS_DEPENDABOT: ${{ github.actor == 'dependabot[bot]' && github.ref != 'refs/heads/main' && github.event_name != 'merge_group' }}
           IS_FORK_PR: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
+          IS_MERGE_GROUP: ${{ github.event_name == 'merge_group' }}
         run: |
           if [ "$HAS_TOKEN" = true ]; then
             echo "enabled=true" >> "$GITHUB_OUTPUT"
-          elif [ "$IS_UPSTREAM" = true ] && [ "$IS_DEPENDABOT" != true ] && [ "$IS_FORK_PR" != true ]; then
+          elif [ "$IS_MERGE_GROUP" = true ] || { [ "$IS_UPSTREAM" = true ] && [ "$IS_DEPENDABOT" != true ] && [ "$IS_FORK_PR" != true ]; }; then
             echo "::error::NGROK_AUTHTOKEN secret is missing or empty; online tests are required in this repository."
             exit 1
           else
@@ -105,7 +109,6 @@ jobs:
       build: ${{ matrix.settings.build }}
       docker: ${{ matrix.settings.docker }}
       host: ${{ matrix.settings.host }}
-      if: ${{ matrix.settings.if || true }}
       setup: ${{ matrix.settings.setup }}
       target: ${{ matrix.settings.target }}
     strategy:
@@ -130,7 +133,6 @@ jobs:
             build: yarn build --target x86_64-unknown-linux-gnu
           - host: ubuntu-latest
             target: x86_64-unknown-linux-musl
-            if: ${{ github.ref == 'refs/heads/main' }}
             docker: ghcr.io/napi-rs/napi-rs/nodejs-rust:lts-alpine
             build: |
               apk add musl-dev gcc make cmake clang llvm build-base
@@ -141,11 +143,9 @@ jobs:
               yarn build --target x86_64-unknown-linux-musl
           - host: macos-latest
             target: aarch64-apple-darwin
-            if: ${{ github.ref == 'refs/heads/main' }}
             build: yarn build --target aarch64-apple-darwin
           - host: ubuntu-latest
             target: aarch64-unknown-linux-gnu
-            if: ${{ github.ref == 'refs/heads/main' }}
             docker: ghcr.io/napi-rs/napi-rs/nodejs-rust:lts-debian-aarch64
             build: |
               sudo apt-get update
@@ -154,18 +154,15 @@ jobs:
               yarn build --target aarch64-unknown-linux-gnu
           - host: ubuntu-latest
             target: armv7-unknown-linux-gnueabihf
-            if: ${{ github.ref == 'refs/heads/main' }}
             setup: |
               sudo apt-get update
               sudo apt-get install gcc-arm-linux-gnueabihf -y
             build: yarn build --target=armv7-unknown-linux-gnueabihf
           - host: ubuntu-latest
             target: aarch64-linux-android
-            if: ${{ github.ref == 'refs/heads/main' }}
             build: yarn build --target aarch64-linux-android
           - host: ubuntu-latest
             target: aarch64-unknown-linux-musl
-            if: ${{ github.ref == 'refs/heads/main' }}
             docker: ghcr.io/napi-rs/napi-rs/nodejs-rust:lts-alpine
             build: |
               apk add clang18 llvm18

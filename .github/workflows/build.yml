@@ -13,11 +13,6 @@ on:
       host:
         required: true
         type: string
-      if:
-        description: 'Whether to run this job'
-        required: false
-        default: true
-        type: boolean
       setup:
         required: false
         type: string
@@ -26,7 +21,6 @@ on:
         type: string
 jobs:
   reusable-build:
-    if: ${{ inputs.if }}
     name: stable - ${{ inputs.target }} - node@18
     runs-on: ${{ inputs.host }}
     steps:
