@@ -13,7 +13,7 @@ futures = "0.3.26"
 lazy_static = "1.4.0"
 # pin mio until all dependencies are also on windows-sys 0.48
 # https://github.com/microsoft/windows-rs/issues/2410#issuecomment-1490802715
-mio = { version = "=0.8.6" }
+mio = { version = "=1.0.3" }
 # Default enable napi4 feature, see https://nodejs.org/api/n-api.html#node-api-version-matrix
 napi = { version = "2.12.1", default-features = false, features = ["napi4", "tokio_rt"] }
 napi-derive = "2.12.1"
