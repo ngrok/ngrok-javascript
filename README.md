@@ -41,7 +41,7 @@ pnpm add @ngrok/ngrok
 # Quickstart
 
 1. [Install `@ngrok/ngrok`](#installation)
-2. Export your authtoken from [the ngrok dashboard](https://dashboard.ngrok.com/get-started/your-authtoken) as `NGROK_AUTHTOKEN` in your terminal
+2. Create an access token with the `tunnel:start` scope on the [Access Tokens page](https://dashboard.ngrok.com/access-tokens) of the ngrok dashboard, and export it as `NGROK_AUTHTOKEN` in your terminal
 3. Add the following code to your application to establish connectivity via the [forward method](https://github.com/ngrok/ngrok-javascript/blob/main/examples/ngrok-forward-minimal.js) through port `8080` over `localhost`:
 
     ```jsx
@@ -89,7 +89,7 @@ A quickstart guide and a full API reference are included in the [ngrok-javascrip
 
 ### Authorization
 
-To use ngrok you'll need an authtoken. To obtain one, sign up for free at [ngrok.com](https://dashboard.ngrok.com/signup) and retrieve it from the [authtoken page of your ngrok dashboard](https://dashboard.ngrok.com/get-started/your-authtoken). Once you have copied your authtoken, you can reference it in several ways.
+To use the SDK, you'll need an access token with the `tunnel:start` scope. To get one, sign up for free at [ngrok.com](https://dashboard.ngrok.com/signup) and create an access token on the [Access Tokens page](https://dashboard.ngrok.com/access-tokens) of your ngrok dashboard. Once you have copied your access token, you can reference it in several ways.
 
 You can set it in the `NGROK_AUTHTOKEN` environment variable and pass `authtoken_from_env: true` to the [forward](https://ngrok.github.io/ngrok-javascript/functions/forward.html) method:
 
@@ -97,7 +97,7 @@ You can set it in the `NGROK_AUTHTOKEN` environment variable and pass `authtoken
 await ngrok.forward({ authtoken_from_env: true, ... });
 ```
 
-Or pass the authtoken directly to the [forward](https://ngrok.github.io/ngrok-javascript/functions/forward.html) method:
+Or pass the access token directly to the [forward](https://ngrok.github.io/ngrok-javascript/functions/forward.html) method:
 
 ```jsx
 await ngrok.forward({ authtoken: token, ... });
