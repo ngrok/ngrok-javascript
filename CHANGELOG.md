@@ -1,3 +1,7 @@
+## Unreleased
+
+- Recommend access tokens with the `tunnel:start` scope instead of authtokens in the README and the `authtoken` docs. Pass the access token through the same `authtoken` options or the `NGROK_AUTHTOKEN` environment variable. Authtokens still work.
+
 ## 1.8.1
 
 - Publish to npm through npm trusted publishing from GitHub Actions instead of a long-lived npm token. `@ngrok/ngrok` and each platform package (`@ngrok/ngrok-<platform>`) now carry an npm provenance attestation that links the package to the commit and workflow run that built it. No code changes.

@@ -18,15 +18,14 @@ export interface Config {
   app_protocol?: string
   auth?: string|Array<string>
   /**
-   * Configures the session to authenticate with the provided authtoken. You
-   * can [find your existing authtoken] or [create a new one] in the ngrok
-   * dashboard.
+   * Configures the session to authenticate with the provided credential.
+   * Use an access token with the `tunnel:start` scope. Create one on the
+   * [Access Tokens page] of the ngrok dashboard.
    *
-   * See the [authtoken parameter in the ngrok docs] for additional details.
+   * See [access tokens in the ngrok docs] for additional details.
    *
-   * [find your existing authtoken]: https://dashboard.ngrok.com/get-started/your-authtoken
-   * [create a new one]: https://dashboard.ngrok.com/tunnels/authtokens
-   * [authtoken parameter in the ngrok docs]: https://ngrok.com/docs/ngrok-agent/config#authtoken
+   * [Access Tokens page]: https://dashboard.ngrok.com/access-tokens
+   * [access tokens in the ngrok docs]: https://ngrok.com/docs/iam/access-tokens
    */
   authtoken?: string
   /**
@@ -384,7 +383,10 @@ export declare function getListenerByUrl(url: string): Promise<Listener | null>
  * The log level defaults to INFO, it can be set to one of ERROR, WARN, INFO, DEBUG, or TRACE.
  */
 export declare function loggingCallback(callback?: (level: string, target: string, message: string) => void, level?: string): void
-/** Set the default auth token to use for any future sessions. */
+/**
+ * Set the default credential for future sessions. Use an access token with
+ * the `tunnel:start` scope.
+ */
 export declare function authtoken(authtoken: string): Promise<void>
 /**
  * An ngrok listener.
@@ -795,15 +797,14 @@ export declare class SessionBuilder {
   /** Create a new session builder */
   constructor()
   /**
-   * Configures the session to authenticate with the provided authtoken. You
-   * can [find your existing authtoken] or [create a new one] in the ngrok
-   * dashboard.
+   * Configures the session to authenticate with the provided credential.
+   * Use an access token with the `tunnel:start` scope. Create one on the
+   * [Access Tokens page] of the ngrok dashboard.
    *
-   * See the [authtoken parameter in the ngrok docs] for additional details.
+   * See [access tokens in the ngrok docs] for additional details.
    *
-   * [find your existing authtoken]: https://dashboard.ngrok.com/get-started/your-authtoken
-   * [create a new one]: https://dashboard.ngrok.com/tunnels/authtokens
-   * [authtoken parameter in the ngrok docs]: https://ngrok.com/docs/ngrok-agent/config#authtoken
+   * [Access Tokens page]: https://dashboard.ngrok.com/access-tokens
+   * [access tokens in the ngrok docs]: https://ngrok.com/docs/iam/access-tokens
    */
   authtoken(authtoken: string): this
   /**
