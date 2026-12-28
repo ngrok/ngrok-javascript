@@ -17,17 +17,16 @@ mio = { version = "=0.8.6" }
 # Default enable napi4 feature, see https://nodejs.org/api/n-api.html#node-api-version-matrix
 napi = { version = "2.12.1", default-features = false, features = ["napi4", "tokio_rt"] }
 napi-derive = "2.12.1"
-ngrok = {version = "0.19.1", features = ["hyper", "axum"]}
+ngrok = {version = "0.19.2", features = ["hyper", "axum"]}
 parking_lot = "0.12.1"
 regex = "1.9.5"
-rustls = "0.23.25"
-rustls-pemfile = "2.0.0"
+rustls = "0.23.46"
 tokio = { version = "1.23.0", features = ["sync"] }
 tracing = "0.1.37"
 tracing-subscriber = { version = "0.3.16", features = ["env-filter"] }
 url = "2.4.0"
-aws-lc-rs = "=1.13.0"
-aws-lc-sys = "=0.28.2"
+aws-lc-rs = "=1.20.0"
+aws-lc-sys = { version = "=0.48.0", default-features = false }
 
 [build-dependencies]
 napi-build = "2.0.1"

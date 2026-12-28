@@ -1,3 +1,12 @@
+## Unreleased
+
+- Update the ngrok crate to 0.19.2 and muxado to 0.5.5. A session now closes and reconnects when a heartbeat reply doesn't arrive within the heartbeat interval plus tolerance, or when the heartbeat stream fails. Before, a connection that stopped answering heartbeats without erroring, such as a half-open TCP connection, was never closed, and its listeners stopped receiving connections.
+- A `SessionBuilder.handleHeartbeat` handler is now called once with `null` when a heartbeat reply doesn't arrive in time, as the session closes. Its type is now `(latency: number | null) => void`.
+- Heartbeat tolerances under 1 second, including 0, are treated as 1 second when deciding a heartbeat was missed.
+- `SessionBuilder.heartbeatInterval` and `SessionBuilder.heartbeatTolerance` now throw on a negative, fractional or non-finite number of seconds. Before, a negative value wrapped to about 136 years and was accepted, and a fraction was cut to whole seconds.
+- Update aws-lc-rs to 1.20.0 and aws-lc-sys to 0.48.0, which rustls 0.23.46 and later need. aws-lc-sys now builds with its target-independent bindings, so no target needs bindgen.
+- Drop the unused `rustls-pemfile` dependency.
+
 ## 1.8.1
 
 - Publish to npm through npm trusted publishing from GitHub Actions instead of a long-lived npm token. `@ngrok/ngrok` and each platform package (`@ngrok/ngrok-<platform>`) now carry an npm provenance attestation that links the package to the commit and workflow run that built it. No code changes.

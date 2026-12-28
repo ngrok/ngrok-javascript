@@ -825,7 +825,7 @@ export declare class SessionBuilder {
   clientInfo(clientType: string, version: string, comments?: string | undefined | null): this
   /**
    * Configures how often the session will send heartbeat messages to the ngrok
-   * service to check session liveness.
+   * service to check session liveness, in whole seconds (0 or more).
    *
    * See the [heartbeat_interval parameter in the ngrok docs] for additional
    * details.
@@ -835,7 +835,8 @@ export declare class SessionBuilder {
   heartbeatInterval(heartbeatInterval: number): this
   /**
    * Configures the duration to wait for a response to a heartbeat before
-   * assuming the session connection is dead and attempting to reconnect.
+   * assuming the session connection is dead and attempting to reconnect, in
+   * whole seconds (0 or more). Tolerances under 1 second are treated as 1 second.
    *
    * See the [heartbeat_tolerance parameter in the ngrok docs] for additional
    * details.
@@ -988,12 +989,15 @@ export declare class SessionBuilder {
   handleUpdateCommand(handler: (update: UpdateRequest) => void): this
   /**
    * Call the provided handler whenever a heartbeat response is received,
-   * with the latency in milliseconds.
+   * with the latency in milliseconds. When a heartbeat reply doesn't arrive
+   * in time, it is called once with `null` as the session closes to
+   * reconnect.
    *
-   * If the handler returns an error, the heartbeat task will exit, resulting
-   * in the session eventually dying as well.
+   * The handler is queued to run on the JavaScript thread, so a slow handler
+   * doesn't hold up heartbeats. An exception it throws is an uncaught
+   * exception, as with any other callback.
    */
-  handleHeartbeat(handler: (latency: number) => void): this
+  handleHeartbeat(handler: (latency: number | null) => void): this
   /** Attempt to establish an ngrok session using the current configuration. */
   connect(): Promise<Session>
 }

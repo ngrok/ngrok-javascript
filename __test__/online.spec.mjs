@@ -562,6 +562,27 @@ test("session reconnect max attempts accepts 3", () => {
   expect(builder.reconnectMaxAttempts(3)).toBe(builder);
 });
 
+// The heartbeat setters take whole seconds; a u32 argument used to wrap -1 to
+// 4294967295 seconds and accept it.
+test.each([
+  ["heartbeatTolerance", "-1", -1, "-1"],
+  ["heartbeatTolerance", "1.5", 1.5, "1.5"],
+  ["heartbeatTolerance", "NaN", NaN, "NaN"],
+  ["heartbeatInterval", "-1", -1, "-1"],
+  ["heartbeatInterval", "Infinity", Infinity, "Infinity"],
+])("session %s rejects %s", (name, _, value, shown) => {
+  const builder = new ngrok.SessionBuilder();
+  expect(() => builder[name](value)).toThrow(
+    `${name} must be a whole number of seconds, at least 0, got ${shown}`,
+  );
+});
+
+test("session heartbeat tolerance accepts 0 and heartbeat interval accepts 10", () => {
+  const builder = new ngrok.SessionBuilder();
+  expect(builder.heartbeatTolerance(0)).toBe(builder);
+  expect(builder.heartbeatInterval(10)).toBe(builder);
+});
+
 test("session reconnect options connect", async () => {
   const session = await new ngrok.SessionBuilder()
     .authtoken(process.env["NGROK_AUTHTOKEN"])

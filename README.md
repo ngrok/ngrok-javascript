@@ -197,6 +197,27 @@ async function create_listener() {
 
 See here for a [Full Configuration Example](https://github.com/ngrok/ngrok-javascript/blob/main/examples/ngrok-http-full.js)
 
+#### Heartbeats
+
+`handleHeartbeat` calls your handler with the round-trip latency in milliseconds each time the ngrok service answers a heartbeat. If a reply doesn't arrive within the heartbeat interval plus the tolerance, the session closes and reconnects, and the handler is called once with `null`, so check for it:
+
+```jsx
+const session = await new ngrok.SessionBuilder()
+  .authtokenFromEnv()
+  .heartbeatInterval(10)
+  .heartbeatTolerance(15)
+  .handleHeartbeat((latency) => {
+    if (latency === null) {
+      console.log("heartbeat reply was late, reconnecting");
+    } else {
+      console.log(`heartbeat latency: ${latency} ms`);
+    }
+  })
+  .connect();
+```
+
+`heartbeatInterval` and `heartbeatTolerance` take whole seconds, 0 or more, and throw on anything else. The ngrok service requires an interval of at least 10 seconds.
+
 ### TLS Backends
 
 As of version `0.7.0` there is backend TLS connection support, validated by a filepath specified in the `SSL_CERT_FILE` environment variable, or falling back to the host OS installed trusted certificate authorities. So it is now possible to do this to forward:

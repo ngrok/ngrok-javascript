@@ -152,33 +152,46 @@ impl SessionBuilder {
     }
 
     /// Configures how often the session will send heartbeat messages to the ngrok
-    /// service to check session liveness.
+    /// service to check session liveness, in whole seconds (0 or more).
     ///
     /// See the [heartbeat_interval parameter in the ngrok docs] for additional
     /// details.
     ///
     /// [heartbeat_interval parameter in the ngrok docs]: https://ngrok.com/docs/ngrok-agent/config#heartbeat_interval
     #[napi]
-    pub fn heartbeat_interval(&mut self, heartbeat_interval: u32) -> Result<&Self> {
+    pub fn heartbeat_interval(&mut self, heartbeat_interval: f64) -> Result<&Self> {
+        let secs = whole_number(heartbeat_interval).ok_or_else(|| {
+            napi_err(format!(
+                "heartbeatInterval must be a whole number of seconds, at least 0, got {}",
+                js_number(heartbeat_interval)
+            ))
+        })?;
         let mut builder = self.raw_builder.lock();
         builder
-            .heartbeat_interval(Duration::new(heartbeat_interval.into(), 0))
+            .heartbeat_interval(Duration::from_secs(secs))
             .map_err(|e| napi_err(format!("{e}")))?;
         Ok(self)
     }
 
     /// Configures the duration to wait for a response to a heartbeat before
-    /// assuming the session connection is dead and attempting to reconnect.
+    /// assuming the session connection is dead and attempting to reconnect, in
+    /// whole seconds (0 or more). Tolerances under 1 second are treated as 1 second.
     ///
     /// See the [heartbeat_tolerance parameter in the ngrok docs] for additional
     /// details.
     ///
     /// [heartbeat_tolerance parameter in the ngrok docs]: https://ngrok.com/docs/ngrok-agent/config#heartbeat_tolerance
     #[napi]
-    pub fn heartbeat_tolerance(&mut self, heartbeat_tolerance: u32) -> Result<&Self> {
+    pub fn heartbeat_tolerance(&mut self, heartbeat_tolerance: f64) -> Result<&Self> {
+        let secs = whole_number(heartbeat_tolerance).ok_or_else(|| {
+            napi_err(format!(
+                "heartbeatTolerance must be a whole number of seconds, at least 0, got {}",
+                js_number(heartbeat_tolerance)
+            ))
+        })?;
         let mut builder = self.raw_builder.lock();
         builder
-            .heartbeat_tolerance(Duration::new(heartbeat_tolerance.into(), 0))
+            .heartbeat_tolerance(Duration::from_secs(secs))
             .map_err(|e| napi_err(format!("{e}")))?;
         Ok(self)
     }
@@ -488,11 +501,14 @@ impl SessionBuilder {
     }
 
     /// Call the provided handler whenever a heartbeat response is received,
-    /// with the latency in milliseconds.
+    /// with the latency in milliseconds. When a heartbeat reply doesn't arrive
+    /// in time, it is called once with `null` as the session closes to
+    /// reconnect.
     ///
-    /// If the handler returns an error, the heartbeat task will exit, resulting
-    /// in the session eventually dying as well.
-    #[napi(ts_args_type = "handler: (latency: number) => void")]
+    /// The handler is queued to run on the JavaScript thread, so a slow handler
+    /// doesn't hold up heartbeats. An exception it throws is an uncaught
+    /// exception, as with any other callback.
+    #[napi(ts_args_type = "handler: (latency: number | null) => void")]
     pub fn handle_heartbeat(&mut self, env: Env, handler: JsFunction) -> &Self {
         // create threadsafe function
         let tsfn = create_tsfn(env, handler);
