@@ -988,12 +988,14 @@ export declare class SessionBuilder {
   handleUpdateCommand(handler: (update: UpdateRequest) => void): this
   /**
    * Call the provided handler whenever a heartbeat response is received,
-   * with the latency in milliseconds.
+   * with the latency in milliseconds. When a heartbeat reply doesn't arrive
+   * in time, it is called once with `null` as the session closes to
+   * reconnect.
    *
-   * If the handler returns an error, the heartbeat task will exit, resulting
-   * in the session eventually dying as well.
+   * If the handler throws, the error is logged and the handler keeps being
+   * called.
    */
-  handleHeartbeat(handler: (latency: number) => void): this
+  handleHeartbeat(handler: (latency: number | null) => void): this
   /** Attempt to establish an ngrok session using the current configuration. */
   connect(): Promise<Session>
 }

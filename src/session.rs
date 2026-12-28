@@ -488,11 +488,13 @@ impl SessionBuilder {
     }
 
     /// Call the provided handler whenever a heartbeat response is received,
-    /// with the latency in milliseconds.
+    /// with the latency in milliseconds. When a heartbeat reply doesn't arrive
+    /// in time, it is called once with `null` as the session closes to
+    /// reconnect.
     ///
-    /// If the handler returns an error, the heartbeat task will exit, resulting
-    /// in the session eventually dying as well.
-    #[napi(ts_args_type = "handler: (latency: number) => void")]
+    /// If the handler throws, the error is logged and the handler keeps being
+    /// called.
+    #[napi(ts_args_type = "handler: (latency: number | null) => void")]
     pub fn handle_heartbeat(&mut self, env: Env, handler: JsFunction) -> &Self {
         // create threadsafe function
         let tsfn = create_tsfn(env, handler);
