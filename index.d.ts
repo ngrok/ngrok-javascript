@@ -825,7 +825,7 @@ export declare class SessionBuilder {
   clientInfo(clientType: string, version: string, comments?: string | undefined | null): this
   /**
    * Configures how often the session will send heartbeat messages to the ngrok
-   * service to check session liveness.
+   * service to check session liveness, in whole seconds (0 or more).
    *
    * See the [heartbeat_interval parameter in the ngrok docs] for additional
    * details.
@@ -835,7 +835,8 @@ export declare class SessionBuilder {
   heartbeatInterval(heartbeatInterval: number): this
   /**
    * Configures the duration to wait for a response to a heartbeat before
-   * assuming the session connection is dead and attempting to reconnect.
+   * assuming the session connection is dead and attempting to reconnect, in
+   * whole seconds (0 or more). Tolerances under 1 second are treated as 1 second.
    *
    * See the [heartbeat_tolerance parameter in the ngrok docs] for additional
    * details.
