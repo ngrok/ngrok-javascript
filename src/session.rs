@@ -492,8 +492,9 @@ impl SessionBuilder {
     /// in time, it is called once with `null` as the session closes to
     /// reconnect.
     ///
-    /// If the handler throws, the error is logged and the handler keeps being
-    /// called.
+    /// The handler is queued to run on the JavaScript thread, so a slow handler
+    /// doesn't hold up heartbeats. An exception it throws is an uncaught
+    /// exception, as with any other callback.
     #[napi(ts_args_type = "handler: (latency: number | null) => void")]
     pub fn handle_heartbeat(&mut self, env: Env, handler: JsFunction) -> &Self {
         // create threadsafe function
